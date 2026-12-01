@@ -745,11 +745,11 @@ def render_progress_steps(current_step: int):
             status = "completed"
         elif i == current_step:
             status = "active"
-        html += f"""
-        <div class="progress-step {status}">
-            <div class="step-circle">{num}</div>
-            <div class="progress-step-label">{label}</div>
-        </div>
+        html += f"""<div
+             class="progress-step {status}"><div
+             class="step-circle">{num}</div><div
+             class="progress-step-label">{label}</
+        div</div>
         """
     html += '</div>'
     st.markdown(html, unsafe_allow_html=True)
@@ -1063,13 +1063,13 @@ def run_analysis(image: Image.Image, symbol: str, timeframe: str,
     try:
         # Step 1: Image processing
         st.session_state.progress_step = 0
-        st.rerun()
+        #st.rerun()
 
         image_bytes = image_to_bytes(image)
 
         # Step 2: Model inference
         st.session_state.progress_step = 1
-        st.rerun()
+        #st.rerun()
 
         # Run analysis
         analysis = analyzer.analyze_chart(
@@ -1082,11 +1082,11 @@ def run_analysis(image: Image.Image, symbol: str, timeframe: str,
 
         # Step 3: Signal extraction
         st.session_state.progress_step = 2
-        st.rerun()
+        #st.rerun()
 
         # Step 4: Validation (already done in analyzer)
         st.session_state.progress_step = 3
-        st.rerun()
+        #st.rerun()
 
         st.session_state.analysis_result = analysis
         st.session_state.analysis_in_progress = False
